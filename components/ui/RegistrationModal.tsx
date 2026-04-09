@@ -34,12 +34,18 @@ function buildMessage(name: string, phone: string, direction: string, comment: s
     return lines.join("\n");
 }
 
-// отправка в бот через php-скрипт
+// отправка в бот и на почту через php-скрипт
 async function sendToTelegram(name: string, phone: string, direction: string, comment: string) {
-    const res = await fetch("https://ate-clinic.ru/telegram.php", {
+    const res = await fetch("https://ate-clinic.ru/lead.php", {  // ← новое имя
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({text: buildMessage(name, phone, direction, comment)}),
+        body: JSON.stringify({
+            text: buildMessage(name, phone, direction, comment),
+            name,        // ← добавляем поля для email
+            phone,
+            direction,
+            comment,
+        }),
     });
     if (!res.ok) throw new Error("Submit error");
 }
