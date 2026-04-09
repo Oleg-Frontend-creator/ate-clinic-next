@@ -125,6 +125,16 @@ export function RegistrationModal({open, onClose, prefillService}: RegistrationM
     };
 
     const openTelegram = () => {
+        const lines = [
+            "📋 Новая заявка с сайта АТЕ Клиник",
+            "",
+            `👤 Имя: ${name || "не указано"}`,
+            `📞 Телефон: ${form.phone || "не указан"}`,
+            `🏥 Направление: ${direction || "не указано"}`,
+        ];
+        if (comment) lines.push(`💬 Комментарий: ${comment}`);
+
+        const msg = encodeURIComponent(lines.join("\n"));
         window.open(`${siteConfig.telegramManager}?text=${msg}`, "_blank");
     };
 
