@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* ─── Design tokens ─────────────────────────────────────────── */
+:root {
+    /* Brand */
+    --color-primary: #003087;
+    --color-primary-dark: #001f5c;
+    --color-primary-light: #004aad;
+    --color-accent: #00B2A9;
+    --color-accent-dark: #009990;
+
+    /* Neutral */
+    --color-bg: #ffffff;
+    --color-border: #e2e8f0;
+    --color-text-dark-faint: #1e293b;
+    --color-text-muted: #64748b;
+    --color-text-faint: #94a3b8;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #003087, #004aad);
+    --gradient-accent: linear-gradient(135deg, #00B2A9, #009990);
+    --gradient-accent-hover: linear-gradient(135deg, #00938c, #007871);
+    --gradient-footer: linear-gradient(135deg, #003087, #001f5c);
+    --gradient-hero: linear-gradient(135deg, #f8fbff 0%, #f0f7ff 50%, #e8f4f8 100%);
+
+    /* Radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.25rem;
+    --radius-2xl: 1.5rem;
+    --radius-3xl: 1.75rem;
+
+    /* Shadows */
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+    /* Layout */
+    --section-py: clamp(3rem, 6vw, 7rem);
+    --container-px: clamp(1rem, 4vw, 2rem);
+}
+
+@theme {
+    --color-primary: #003087;
+    --color-accent: #00B2A9;
+    --color-text-muted: #64748b;
+    --color-subtle: #f8fafc;
+    --color-bg: #ffffff;
+    --color-border: #e2e8f0;
+    --color-dark-faint: #1e293b;
+    --color-faint: #94a3b8;
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-inter), Inter, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--color-primary);
+        font-weight: 700;
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+
+    h1 {
+        font-size: clamp(1.75rem, 5vw, 2.7rem);
+        font-weight: 800;
+    }
+
+    h2 {
+        font-size: clamp(1.5rem, 3vw, 2.375rem);
+        font-weight: 800;
+    }
+
+    h3 {
+        font-size: clamp(1rem, 2vw, 1.125rem);
+        font-weight: 700;
+    }
+
+    p {
+        color: var(--color-text-muted);
+        line-height: 1.7;
+        text-wrap: pretty;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    img, video {
+        max-width: 100%;
+        display: block;
+    }
+
+    /* ── Form elements ── */
+    input, textarea, select {
+        font-family: inherit;
+        font-size: 0.875rem;
+        color: var(--color-dark-faint);
+        background: var(--color-subtle);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        padding: 0.75rem 1rem;
+        width: 100%;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+    }
+
+    textarea {
+        resize: none;
+    }
+
+    button {
+        font-family: inherit;
+        cursor: pointer;
+    }
+}
+
+@layer components {
+
+    /* Layout */
+    .section {
+        padding-block: var(--section-py);
+    }
+
+    .container {
+        max-width: 80rem;
+        margin-inline: auto;
+        padding-inline: var(--container-px);
+    }
+
+    /* Typography helpers */
+    .section-badge {
+        display: inline-block;
+        padding: 0.375rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--color-accent);
+        background: color-mix(in srgb, var(--color-accent) 12%, white);
+        margin-bottom: 1rem;
+    }
+
+    .text-gradient {
+        background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Card */
+    .card {
+        background: var(--color-bg);
+        border-radius: var(--radius-2xl);
+        border: 1px solid var(--color-border);
+        box-shadow: var(--shadow-card);
+    }
+
+    /* Icon containers */
+    .icon-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        border-radius: var(--radius-lg);
+    }
+
+    .icon-wrap-accent {
+        background: var(--gradient-accent);
+    }
+
+    .icon-wrap-primary {
+        background: var(--gradient-primary);
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius-lg);
+        font-weight: 600;
+        font-size: 0.875rem;
+        transition: all 0.2s;
+        cursor: pointer;
+        white-space: nowrap;
+        border: none;
+    }
+
+    .btn-accent {
+        transition: all 0.2s;
+        background: var(--gradient-accent);
+        color: white;
+        box-shadow: var(--shadow-card);
+    }
+
+    .btn-accent:hover {
+        background: var(--gradient-accent-hover);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .btn-accent:active {
+        opacity: 0.9;
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: var(--color-primary);
+        border: 2px solid var(--color-primary);
+    }
+
+    .btn-outline:hover {
+        background: var(--color-primary);
+        color: white;
+    }
+
+    .btn:disabled {
+        opacity: 0.7;
+        pointer-events: none;
+    }
+}
