@@ -11,6 +11,7 @@ import {PhoneInput} from "@/components/ui/PhoneInput";
 import {useLeadForm} from "@/lib/hooks/useLeadForm";
 import {siteConfig} from "@/lib/config/site";
 import {SERVICES} from "@/data";
+import {submitLead} from "@/services/leads";
 
 type Step = "method" | "form" | "success" | "error";
 
@@ -19,35 +20,6 @@ export interface RegistrationModalProps {
     onClose: () => void;
     /** Pre-select a direction from the dropdown, e.g. from a service card */
     prefillService?: string;
-}
-
-// Сообщение в бот TG
-function buildMessage(name: string, phone: string, direction: string, comment: string): string {
-    const lines = [
-        "📋 *Новая заявка с сайта АТЕ Клиник*",
-        "",
-        `👤 *Имя:* ${name}`,
-        `📞 *Телефон:* ${phone}`,
-        `🏥 *Направление:* ${direction || "Не указано"}`,
-    ];
-    if (comment) lines.push(`💬 *Комментарий:* ${comment}`);
-    return lines.join("\n");
-}
-
-// отправка в бот и на почту через php-скрипт
-async function sendToTelegram(name: string, phone: string, direction: string, comment: string) {
-    const res = await fetch("https://ate-clinic.ru/lead.php", {  // ← новое имя
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({
-            text: buildMessage(name, phone, direction, comment),
-            name,        // ← добавляем поля для email
-            phone,
-            direction,
-            comment,
-        }),
-    });
-    if (!res.ok) throw new Error("Submit error");
 }
 
 function Field({label, required, children}: { label: string; required?: boolean; children: React.ReactNode }) {
@@ -139,7 +111,13 @@ export function RegistrationModal({open, onClose, prefillService}: RegistrationM
     const handleFormSubmit = async () => {
         if (!formValid || loading) return;
         try {
-            await sendToTelegram(name, form.phone, direction, comment);
+            const result = await submitLead({
+                name,
+                phone: form.phone,
+                service: direction,
+                comment,
+            });
+            if (!result.ok) throw new Error(result.error);
             setStep("success");
         } catch {
             setStep("error");
@@ -147,7 +125,6 @@ export function RegistrationModal({open, onClose, prefillService}: RegistrationM
     };
 
     const openTelegram = () => {
-        const msg = encodeURIComponent(buildMessage(name, form.phone, direction, comment));
         window.open(`${siteConfig.telegramManager}?text=${msg}`, "_blank");
     };
 
